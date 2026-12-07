@@ -16,7 +16,9 @@ class SourcePackageTests(unittest.TestCase):
               'apps/site/dist/index.html','apps/core/.gradle/cache','apps/core/local.properties',
               'apps/core/secret.jks','apps/core/.env.production','apps/core/release.pfx',
               'inputs/upstream.zip','inputs/MASTER_PROMPT.txt','assets/references/reference.png',
-              'evidence/raw.log','evidence/screenshots/private.png']
+              'evidence/raw.log','evidence/screenshots/private.png',
+              'private/owner-plan.txt','backups/snapshot.zip','apps/core/.npmrc',
+              'apps/core/credentials.json','apps/core/.ssh/id_ed25519']
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             for name in keep+drop:

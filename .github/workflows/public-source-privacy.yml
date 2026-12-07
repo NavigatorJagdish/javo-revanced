@@ -1,0 +1,23 @@
+name: Public source privacy checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-source-privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check tracked files without revealing secret values
+        run: python infrastructure/scripts/audit-public-source.py
+      - name: Verify private-file filtering and credential detection
+        run: python -m unittest discover -s tests -p 'test_public_source_policy.py' -v
+      - name: Verify source archive exclusions
+        run: python -m unittest discover -s tests -p 'test_source_package.py' -v

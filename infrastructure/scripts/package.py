@@ -1,10 +1,13 @@
 """Build a source/evidence/website archive, excluding caches and signing secrets."""
 from pathlib import Path
-import zipfile,hashlib,json,os,re,argparse
+import zipfile,hashlib,json,os,re,argparse,importlib.util
+
+_policy_spec=importlib.util.spec_from_file_location('public_source_policy',Path(__file__).with_name('public_source_policy.py'))
+_policy=importlib.util.module_from_spec(_policy_spec);_policy_spec.loader.exec_module(_policy)
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'deliverables';OUT.mkdir(exist_ok=True)
-ROOT_ONLY_DIRS={'tools','deliverables','inputs','.agents','.codex','.aws'}
+ROOT_ONLY_DIRS=set(_policy.PRIVATE_ROOTS)
 CACHE_DIRS={'node_modules','.gradle','.git','__pycache__','.cxx','.kotlin'}
 SKIP_NAMES={'local.properties','.env','.env.local','key.properties','source-inventory.json','javo-ci-source.zip','javo-ci-source.zip.sha256'}
 SKIP_EXT={'.jks','.keystore','.p12','.pfx','.pkcs12','.jceks','.key','.dpapi'}
@@ -24,6 +27,7 @@ def source_files(root=ROOT):
         for name in sorted(names):
             p=Path(directory)/name;rel=p.relative_to(root)
             if name in SKIP_NAMES or name.startswith('.env.') or p.suffix.lower() in SKIP_EXT or p.is_symlink():continue
+            if _policy.private_path_reason(rel.as_posix()):continue
             if parent==Path('evidence') and name not in PUBLIC_EVIDENCE and not re.fullmatch(r'release-alpha\d+\.json',name):continue
             yield p,rel.as_posix()
 def verify_branding_evidence(bundle,integration,catalog):
@@ -40,6 +44,9 @@ def verify_branding_evidence(bundle,integration,catalog):
 
 def package(source_only=False):
     files=list(source_files())
+    # Fail before writing a distributable archive; never include matched values in logs.
+    for p,name in files:
+        if _policy.secret_markers(p.read_bytes()):raise ValueError('Credential marker prevents publication: '+name)
     catalog=json.loads((ROOT/'infrastructure/release/catalog.json').read_text())
     dist=ROOT/'apps/javo-website/dist'
     approved_downloads={a['path'].lstrip('/') for a in catalog['artifacts']}

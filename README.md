@@ -1,5 +1,11 @@
 # Javo ReVanced for Android
 
+[Public source and private-data policy](docs/PUBLICATION-PRIVACY.md): the repository
+stays public; credentials and original private inputs are excluded from publication.
+Licensed source remains available under the component licenses.
+
+See [project restoration](docs/RESTORING.md) before deleting a local workspace.
+
 [**Public Javo website**][website] · [**Security and release status**](SECURITY.md)
 
 **[Download Core javo.6](https://github.com/NavigatorJagdish/javo-revanced/releases/download/core-v0.3.13.2.250932-javo.6/javo-core-0.3.13.2.250932-javo.6-production.apk)** · [Setup guide (Hinglish)](docs/INSTALLATION.md) · [Verification limits](docs/VERIFICATION-STATUS.md)

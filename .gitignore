@@ -20,6 +20,30 @@ __pycache__/
 /deliverables/
 /apks/
 
+# Private owner material and machine credentials are never public source.
+/private/
+/secrets/
+/backups/
+**/.aws/
+**/.azure/
+**/.gcloud/
+**/.ssh/
+**/.gnupg/
+**/.git-credentials
+**/.npmrc
+**/.pypirc
+**/.netrc
+**/id_rsa
+**/id_dsa
+**/id_ecdsa
+**/id_ed25519
+**/service-account.json
+**/service_account.json
+**/credentials.json
+**/token.json
+**/cookies.txt
+**/cookies.sqlite
+
 **/.kotlin/
 **/.cxx/
 # Preserve legitimate source packages named build.

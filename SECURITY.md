@@ -1,5 +1,14 @@
 # Security policy
 
+## Public repository privacy
+
+The repository remains public. Owner credentials, signing material, original
+inputs and private account/device records belong in private storage. Tracked-file
+checks and source-package filtering reject private paths and selected credential
+formats. See [publication privacy](docs/PUBLICATION-PRIVACY.md) for the 2026-11-24
+review, limits and historical cleanup still requiring a reviewed rewrite.
+Public licensed source is intentionally available under its existing terms.
+
 ## APK distribution under review
 
 A physical-device report confirms that Google Play Protect showed **Harmful app blocked** for alpha.10 Javo Manager. The APK from that device matches the GitHub release's SHA-256. Play Protect warnings have also been reported for alpha.10 Javo Core and are under review. Keep Play Protect enabled and stop the installation if the block appears. [Google Play Protect warning guide](https://developers.google.com/android/play-protect/warning-dev-guidance)
