@@ -32,6 +32,8 @@ def main():
     else:
         root = Path(__file__).resolve().parents[2]
         raw = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root)
+        if not raw:
+            raise RuntimeError('No tracked files found; refusing an empty publication audit')
         names = raw.decode('utf-8').rstrip('\0').split('\0') if raw else []
         report = inspect_entries((name, (root/name).read_bytes) for name in names)
     encoded = json.dumps(report, indent=2) + '\n'
@@ -43,3 +45,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
