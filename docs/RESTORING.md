@@ -14,6 +14,13 @@ snapshot of that release; use the main branch for subsequent maintenance changes
 The source includes the Manager and Core forks, website, branding patches, build
 scripts, tests and license notices. Proprietary YouTube APKs are not included.
 
+On Windows, the upstream Android sources contain long paths. Prefer a short
+destination and enable long-path handling for this clone:
+
+```powershell
+git -c core.longpaths=true clone https://github.com/NavigatorJagdish/javo-revanced.git C:\Javo
+```
+
 Follow [BUILDING.md](BUILDING.md) for Android dependencies and builds, and
 [INSTALLATION.md](INSTALLATION.md) for installing the published APKs. Android SDKs,
 JDKs, Gradle caches, generated builds and emulator disks are downloaded or recreated
@@ -44,3 +51,4 @@ path before deleting that profile or the only remaining signing backup.
 
 This guide is a recovery procedure, not a claim that every owner's private file
 has already been backed up. Consult the owner's actual backup verification receipt.
+
